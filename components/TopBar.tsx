@@ -5,6 +5,7 @@ import { useEffect, useState } from 'react'
 import { siteData } from '@/lib/content'
 import { NAV_LINKS } from '@/lib/nav'
 import OverlayMenu from '@/components/OverlayMenu'
+import Logomark from '@/components/Logomark'
 
 export default function TopBar() {
   const [scrolled, setScrolled] = useState(false)
@@ -23,6 +24,7 @@ export default function TopBar() {
     <>
       <header className={`topbar${scrolled ? ' scrolled' : ''}`}>
         <a className="topbar-brand" href="#top">
+          <Logomark size={22} />
           JIDAN
         </a>
         <button

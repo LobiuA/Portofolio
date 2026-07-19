@@ -260,7 +260,7 @@ body::after {
   transition: background .3s var(--ease), border-color .3s var(--ease);
 }
 .topbar.scrolled { background: var(--bg); border-bottom-color: var(--line); }
-.topbar-brand { font-family: var(--font-sans); font-weight: 600; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; }
+.topbar-brand { display: inline-flex; align-items: center; gap: 8px; font-family: var(--font-sans); font-weight: 600; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; }
 .topbar-menu {
   background: none; border: 0; color: var(--ink); cursor: pointer;
   font-family: var(--font-sans); font-size: 13px; letter-spacing: .12em; text-transform: uppercase;
