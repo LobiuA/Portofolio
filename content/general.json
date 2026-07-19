@@ -1,5 +1,5 @@
 {
-  "brand": { "tag": "TMJ", "label": "Broadcast" },
+  "brand": { "tag": "JIDAN", "label": "Broadcast" },
   "nav": [
     { "label": "Reel", "href": "#showreel" },
     { "label": "About", "href": "#about" },
@@ -10,7 +10,7 @@
     { "label": "Contact", "href": "#contact" }
   ],
   "footer": {
-    "left": "© 2025 Tri Muhammad Jidan · Broadcast Engineer",
+    "left": "© 2026 JIDAN · Broadcast Engineer",
     "right": "Designed for the control room"
   }
 }

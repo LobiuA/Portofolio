@@ -23,7 +23,7 @@ export default function TopBar() {
     <>
       <header className={`topbar${scrolled ? ' scrolled' : ''}`}>
         <a className="topbar-brand" href="#top">
-          Tri Muhammad Jidan
+          JIDAN
         </a>
         <button
           className="topbar-menu"

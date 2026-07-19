@@ -11,6 +11,14 @@ export default function Freelance05() {
   return (
     <section className="f05 wrap" id="freelance">
       <div className="kicker">Freelance</div>
+      <div className="f05-stats" data-reveal>
+        {freelance.stats.map((s) => (
+          <div className="m02-stat" key={s.label}>
+            <span className="m02-num">{s.n}{s.plus}</span>
+            <span className="m02-lbl">{s.label}</span>
+          </div>
+        ))}
+      </div>
       <div className="f05-grid">
         {freelance.clients.map((c) => (
           <button

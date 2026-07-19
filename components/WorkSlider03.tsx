@@ -1,15 +1,17 @@
 // components/WorkSlider03.tsx
 'use client'
 
-import { useRef, useLayoutEffect } from 'react'
+import { useRef, useLayoutEffect, useState } from 'react'
 import Image from 'next/image'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { Draggable } from 'gsap/Draggable'
+import { InertiaPlugin } from 'gsap/InertiaPlugin'
 import { siteData, img, blur } from '@/lib/content'
 import { usePortfolio } from '@/components/PortfolioChrome'
 
 if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger)
+  gsap.registerPlugin(ScrollTrigger, Draggable, InertiaPlugin)
 }
 
 export default function WorkSlider03() {
@@ -17,34 +19,52 @@ export default function WorkSlider03() {
   const { openLightbox } = usePortfolio()
   const sectionRef = useRef<HTMLElement>(null)
   const galleryRef = useRef<HTMLDivElement>(null)
+  const [counter, setCounter] = useState('01')
+  const total = events.length.toString().padStart(2, '0')
+  const draggingRef = useRef(false)
 
   useLayoutEffect(() => {
     if (!sectionRef.current || !galleryRef.current || events.length < 2) return
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
 
-    const section = sectionRef.current
     const gallery = galleryRef.current
+    const wrap = gallery.parentElement!
 
     const ctx = gsap.context(() => {
-      // Membaca seberapa lebar elemen vs viewport
-      const getScrollAmount = () => {
-        const offset = gallery.scrollWidth - window.innerWidth
-        return offset > 0 ? offset + 80 : 0 // +80px untuk buffer padding
+      const updateCounter = function (this: Draggable) {
+        const item = gallery.querySelector('.w03-item') as HTMLElement | null
+        if (!item) return
+        const itemW = item.offsetWidth + parseFloat(getComputedStyle(gallery).gap || '0')
+        const idx = Math.round(Math.abs(this.x) / itemW)
+        setCounter(Math.min(idx + 1, events.length).toString().padStart(2, '0'))
       }
 
-      const tween = gsap.to(gallery, {
-        x: () => -getScrollAmount(),
-        ease: 'none',
-        scrollTrigger: {
-          trigger: section,
-          start: 'top top',
-          end: () => `+=${getScrollAmount()}`,
-          pin: true,
-          scrub: 1,
-          invalidateOnRefresh: true,
+      const getBounds = () => ({
+        minX: Math.min(0, wrap.clientWidth - gallery.scrollWidth),
+        maxX: 0,
+      })
+
+      const [drag] = Draggable.create(gallery, {
+        type: 'x',
+        inertia: true,
+        bounds: getBounds(),
+        edgeResistance: 0.65,
+        cursor: 'grab',
+        activeCursor: 'grabbing',
+        allowNativeTouchScrolling: false,
+        onDragStart: () => { draggingRef.current = true },
+        onDrag: updateCounter,
+        onThrowUpdate: updateCounter,
+        onDragEnd: () => {
+          // click fires after dragend on the same tick — clear next frame
+          requestAnimationFrame(() => { draggingRef.current = false })
         },
       })
-    }, section)
+
+      const onResize = () => drag.applyBounds(getBounds())
+      window.addEventListener('resize', onResize)
+      return () => window.removeEventListener('resize', onResize)
+    }, sectionRef.current)
 
     return () => ctx.revert()
   }, [events.length])
@@ -53,8 +73,9 @@ export default function WorkSlider03() {
 
   return (
     <section className="w03" id="work" ref={sectionRef}>
-      <div className="wrap" style={{ paddingTop: '80px', paddingBottom: '40px' }}>
+      <div className="wrap w03-head" style={{ paddingTop: '80px', paddingBottom: '40px' }}>
         <div className="kicker">Selected Work</div>
+        <span className="w03-counter tc">{counter} / {total}</span>
       </div>
 
       <div className="w03-gallery-wrap">
@@ -63,7 +84,7 @@ export default function WorkSlider03() {
             <div
               key={ev.event}
               className="w03-item"
-              onClick={() => openLightbox(ev.event)}
+              onClick={() => { if (!draggingRef.current) openLightbox(ev.event) }}
               role="button"
               tabIndex={0}
               onKeyDown={(e) => {

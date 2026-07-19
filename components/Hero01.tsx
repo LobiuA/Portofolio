@@ -9,6 +9,12 @@ export default function Hero01() {
       <div className="h01-meta">
         <span>{kicker}</span>
       </div>
+      <div className="h01-cg tc" aria-hidden="true">
+        <span><span className="tc-dot tc-blink" />REC · 00:00:00:00</span>
+        <span>CAM 01 · PGM / PVW</span>
+        <span>ON AIR · 5+ YRS</span>
+        <span>JKT · UTC+7</span>
+      </div>
       <div className="h01-photo" data-reveal>
         <Image
           src={headshot}

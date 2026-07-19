@@ -9,6 +9,10 @@ export default function Contact07() {
   return (
     <section className="ct07 wrap" id="contact">
       <div className="kicker">Contact</div>
+      <div className="ct07-avail tc">
+        <span className="tc-dot tc-blink" />
+        {contact.availability}
+      </div>
       <WordReveal as="h2" className="ct07-h" text={contact.heading.join(' ')} />
       {email && (
         <a className="ct07-mail" href={email.href}>

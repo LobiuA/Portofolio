@@ -40,7 +40,10 @@ export default function Showreel06() {
             />
           </div>
         ))}
-        <div className="s06-cap">{covers[i].title}</div>
+        <div className="s06-cap">
+          {covers[i].title}
+          <span className="s06-count tc"> {(i + 1).toString().padStart(2, '0')} / {covers.length.toString().padStart(2, '0')}</span>
+        </div>
       </div>
     </section>
   )

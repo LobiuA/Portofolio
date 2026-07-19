@@ -32,7 +32,7 @@ export const CAP_GROUPS: CapGroup[] = [
   },
   {
     title: 'Observing & Ops',
-    roles: pick('Observer', 'League', 'Technical Support', 'Consultant'),
+    roles: pick('Observer', 'League', 'Technical Support'),
     experience: expTitles.slice(0, 1),
   },
 ]
