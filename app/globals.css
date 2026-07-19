@@ -386,6 +386,12 @@ body::after {
 }
 .m02-num { font-family: var(--font-sans); font-size: 32px; font-weight: 600; }
 .m02-lbl { font-family: var(--font-sans); font-size: 12px; letter-spacing: .15em; text-transform: uppercase; color: var(--ink-2); }
+/* ponytail: hero stat dominan via scope CSS, content frozen — last stat (int'l stages) paling diferensiasi */
+.m02-stats .m02-stat:last-child .m02-num { font-size: 56px; font-weight: 700; letter-spacing: -.02em; color: var(--ink); }
+.m02-stats .m02-stat:last-child .m02-lbl { color: var(--ink); }
+.m02-stats .m02-stat:not(:last-child) .m02-num { color: var(--ink-3); }
+.m02-stats .m02-stat:not(:last-child) .m02-lbl { color: var(--ink-3); }
+@media (max-width: 700px) { .m02-stats .m02-stat:last-child .m02-num { font-size: 44px; } }
 @media (max-width: 700px) { .m02-cols { grid-template-columns: 1fr; gap: 40px; } }
 
 /* freelance stats strip — reuses .m02-stat rows */
