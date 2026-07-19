@@ -465,25 +465,22 @@ body::after {
    ============================================================ */
 .f05 { padding-block: clamp(72px, 9vw, 120px); }
 .f05 .kicker { margin-bottom: 40px; }
-.f05-wall-label { margin: 0 0 24px; }
-.f05-wall {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
-  gap: 16px; margin-bottom: 80px;
+.w03-brands { padding-top: 56px; padding-bottom: 80px; border-top: 1px solid var(--line); margin-top: 48px; }
+.w03-brands-label { margin-bottom: 28px; }
+.w03-brands-row {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 24px 32px;
 }
-.f05-wall-item {
-  display: flex; align-items: center; justify-content: center;
-  height: 72px; padding: 12px 16px; border: 1px solid var(--line);
-  background: var(--bg-2);
+.w03-brand {
+  flex: 1 1 auto; display: flex; align-items: center; justify-content: center;
+  min-width: 120px; max-width: 180px; height: 56px;
 }
-.f05-wall-img {
-  filter: grayscale(1) invert(1) brightness(0.9);
-  opacity: 0.65;
+.w03-brand-img {
+  filter: grayscale(1) brightness(1.7) contrast(1.05);
+  opacity: 0.7;
   transition: opacity .3s var(--ease), filter .3s var(--ease);
 }
-.f05-wall-item:hover .f05-wall-img {
-  opacity: 1;
-  filter: grayscale(0) invert(0) brightness(1);
-}
+.w03-brand:hover .w03-brand-img { opacity: 1; filter: grayscale(0) brightness(1) contrast(1); }
 
 .f05-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 80px; }
 .f05-card {

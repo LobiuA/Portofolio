@@ -8,6 +8,7 @@ import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { Draggable } from 'gsap/Draggable'
 import { InertiaPlugin } from 'gsap/InertiaPlugin'
 import { siteData, img, blur } from '@/lib/content'
+import { WORK_BRANDS } from '@/lib/logos'
 import { usePortfolio } from '@/components/PortfolioChrome'
 
 if (typeof window !== 'undefined') {
@@ -107,6 +108,24 @@ export default function WorkSlider03() {
                 <span className="w03-name">{ev.title}</span>
                 <span className="w03-year"> — {ev.year}</span>
               </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div className="wrap w03-brands" data-reveal>
+        <div className="kicker w03-brands-label">Partners & Organizers</div>
+        <div className="w03-brands-row">
+          {WORK_BRANDS.map((lg) => (
+            <div className="w03-brand" key={lg.name} title={lg.name}>
+              <Image
+                src={lg.src}
+                alt={lg.name}
+                width={160}
+                height={48}
+                style={{ objectFit: 'contain' }}
+                className="w03-brand-img"
+              />
             </div>
           ))}
         </div>

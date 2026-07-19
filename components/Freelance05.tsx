@@ -3,7 +3,6 @@
 
 import Image from 'next/image'
 import { siteData, img, blur } from '@/lib/content'
-import { CLIENT_LOGOS } from '@/lib/logos'
 import { usePortfolio } from '@/components/PortfolioChrome'
 
 export default function Freelance05() {
@@ -17,22 +16,6 @@ export default function Freelance05() {
           <div className="m02-stat" key={s.label}>
             <span className="m02-num">{s.n}{s.plus}</span>
             <span className="m02-lbl">{s.label}</span>
-          </div>
-        ))}
-      </div>
-
-      <div className="kicker f05-wall-label" data-reveal>Brands & Clients</div>
-      <div className="f05-wall" data-reveal>
-        {CLIENT_LOGOS.map((lg) => (
-          <div className="f05-wall-item" key={lg.name} title={lg.name}>
-            <Image
-              src={lg.src}
-              alt={lg.name}
-              width={140}
-              height={44}
-              style={{ objectFit: 'contain' }}
-              className="f05-wall-img"
-            />
           </div>
         ))}
       </div>
