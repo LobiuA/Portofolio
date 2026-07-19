@@ -12,7 +12,6 @@ import workRaw from '@/content/work.json'
 import freelanceRaw from '@/content/freelance.json'
 import ledger from '@/content/ledger.json'
 import contact from '@/content/contact.json'
-import showreelJson from '@/content/showreel.json'
 import graphicsJson from '@/content/graphics.json'
 import proofJson from '@/content/proof.json'
 import blurMap from '@/lib/blur.json'
@@ -102,7 +101,6 @@ export const siteData = {
   },
   ledger,
   contact,
-  showreel: showreelJson,
   graphics: graphicsJson,
   proof: proofJson,
   footer: general.footer,

@@ -524,27 +524,6 @@ body::after {
 }
 
 /* ============================================================
-   06 SHOWREEL
-   ============================================================ */
-.s06 { padding-block: clamp(72px, 9vw, 120px); }
-.s06 .kicker { margin-bottom: 40px; }
-.s06-frame {
-  position: relative; aspect-ratio: 16/9; border: 1px solid var(--line);
-  overflow: hidden; background: var(--bg-2);
-}
-.s06-slide { position: absolute; inset: 0; opacity: 0; transition: opacity .7s var(--ease); }
-.s06-slide.on { opacity: 1; }
-.s06-slide img { filter: grayscale(1); transition: filter .7s var(--ease); }
-.s06-slide.on img { filter: grayscale(0); }
-.s06-cap {
-  position: absolute; left: 0; bottom: 0; z-index: 3; padding: 18px 24px;
-  font-family: var(--font-sans); font-size: 13px; letter-spacing: .04em; color: var(--ink);
-  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--bg) 80%, transparent));
-}
-.s06-count { margin-left: 12px; }
-@media (prefers-reduced-motion: reduce) { .s06-slide { transition: none; } }
-
-/* ============================================================
    07 CONTACT
    ============================================================ */
 .ct07 { padding-block: clamp(96px, 12vw, 160px); }

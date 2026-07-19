@@ -74,6 +74,8 @@ export default function WorkSlider03() {
 
   return (
     <section className="w03" id="work" ref={sectionRef}>
+      {/* anchor alias: hero CTA "Watch showreel" (frozen in hero.json) lands here */}
+      <span id="showreel" aria-hidden="true" style={{ position: 'absolute', top: 0 }} />
       <div className="wrap w03-head" style={{ paddingTop: '80px', paddingBottom: '40px' }}>
         <div className="kicker">Selected Work</div>
         <span className="w03-counter tc">{counter} / {total}</span>

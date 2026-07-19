@@ -7,6 +7,5 @@ export const NAV_LINKS: { label: string; href: string }[] = [
   { label: 'About', href: '#about' },
   { label: 'Capabilities', href: '#capabilities' },
   { label: 'Freelance', href: '#freelance' },
-  { label: 'Showreel', href: '#showreel' },
   { label: 'Contact', href: '#contact' },
 ]

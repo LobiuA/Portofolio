@@ -11,7 +11,6 @@ import Manifesto02 from '@/components/Manifesto02'
 import WorkSlider03 from '@/components/WorkSlider03'
 import Capabilities04 from '@/components/Capabilities04'
 import Freelance05 from '@/components/Freelance05'
-import Showreel06 from '@/components/Showreel06'
 import Contact07 from '@/components/Contact07'
 import SiteFooter from '@/components/SiteFooter'
 
@@ -36,7 +35,6 @@ export default function Home() {
             <WorkSlider03 />
             <Capabilities04 />
             <Freelance05 />
-            <Showreel06 />
             <Contact07 />
           </main>
           <SiteFooter />
