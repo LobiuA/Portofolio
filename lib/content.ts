@@ -64,6 +64,7 @@ interface Client {
   galleryTitle: string
   images: ImageRef[]
   count: number
+  logo?: string
 }
 
 // derive `count` (shots shown on each card) from the number of images, so the CMS

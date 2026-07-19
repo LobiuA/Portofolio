@@ -465,6 +465,26 @@ body::after {
    ============================================================ */
 .f05 { padding-block: clamp(72px, 9vw, 120px); }
 .f05 .kicker { margin-bottom: 40px; }
+.f05-wall-label { margin: 0 0 24px; }
+.f05-wall {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 16px; margin-bottom: 80px;
+}
+.f05-wall-item {
+  display: flex; align-items: center; justify-content: center;
+  height: 72px; padding: 12px 16px; border: 1px solid var(--line);
+  background: var(--bg-2);
+}
+.f05-wall-img {
+  filter: grayscale(1) invert(1) brightness(0.9);
+  opacity: 0.65;
+  transition: opacity .3s var(--ease), filter .3s var(--ease);
+}
+.f05-wall-item:hover .f05-wall-img {
+  opacity: 1;
+  filter: grayscale(0) invert(0) brightness(1);
+}
+
 .f05-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 80px; }
 .f05-card {
   position: relative; aspect-ratio: 4/3; border: 1px solid var(--line); overflow: hidden;
