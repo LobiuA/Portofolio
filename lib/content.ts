@@ -96,6 +96,7 @@ export const siteData = {
     sub: freelanceRaw.sub,
     stats: freelanceRaw.stats,
     clients: freelanceClients,
+    testimonialLabel: freelanceRaw.testimonialLabel,
     testimonial: freelanceRaw.testimonial,
   },
   ledger,

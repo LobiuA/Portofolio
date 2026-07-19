@@ -1,7 +1,7 @@
 {
   "kicker": "Toolkit",
   "heading": "The software and the seats I run.",
-  "sub": "Hands-on across the full live-production stack — switching, graphics, audio and encoding — plus the operating roles that keep a broadcast running.",
+  "sub": "I’m hands-on across the whole live-production stack — switching, graphics, audio, encoding — plus the operating seats that keep a broadcast alive when things get busy.",
   "tools": [
     { "glyph": "vM", "name": "vMix", "desc": "Live switching · CG & GT graphics" },
     { "glyph": "OBS", "name": "OBS Studio", "desc": "Live production & encoding" },
@@ -16,7 +16,7 @@
     { "name": "League operation", "level": "Advanced", "w": "84%" }
   ],
   "roleTags": [
-    "In-game Observer", "League Operation", "Encoder Operator", "Replay Operator",
+    "In-Game Observer", "League Operation", "Encoder Operator", "Replay Operator",
     "CG / Graphics Operator", "Audio Operator", "Technical Support", "vMix Consultant"
   ]
 }

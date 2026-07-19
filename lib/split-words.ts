@@ -1,12 +1,7 @@
 // lib/split-words.ts
-// Split text into words for per-word reveal. Uses Intl.Segmenter when available
-// (correct for Indonesian/English), falls back to whitespace split.
+// Split text into words for per-word reveal. Whitespace split keeps punctuation
+// attached to its word ("I'm", "Jidan,") — correct for reveal, unlike
+// Intl.Segmenter word-granularity which peels punctuation into its own tokens.
 export function splitWords(text: string): string[] {
-  const t = text.trim()
-  if (!t) return []
-  if (typeof Intl !== 'undefined' && 'Segmenter' in Intl) {
-    const seg = new Intl.Segmenter('id', { granularity: 'word' })
-    return [...seg.segment(t)].map((s) => s.segment).filter((s) => s.trim().length > 0)
-  }
-  return t.split(/\s+/).filter(Boolean)
+  return text.trim().split(/\s+/).filter(Boolean)
 }

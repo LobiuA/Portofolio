@@ -8,8 +8,6 @@ import { usePortfolio } from '@/components/PortfolioChrome'
 export default function Freelance05() {
   const { freelance, ledger } = siteData
   const { openLightbox } = usePortfolio()
-  // freelance.testimonial is an array of 3 {quote, stars, cite}; feature the first.
-  const t = freelance.testimonial[0]
   return (
     <section className="f05 wrap" id="freelance">
       <div className="kicker">Freelance</div>
@@ -35,14 +33,19 @@ export default function Freelance05() {
           </button>
         ))}
       </div>
-      {t && (
-        <blockquote className="f05-quote" data-reveal>
-          {t.quote}
-          <small>
-            {t.stars} · {t.cite}
-          </small>
-        </blockquote>
+      {freelance.testimonialLabel && (
+        <div className="kicker f05-quotes-label" data-reveal>{freelance.testimonialLabel}</div>
       )}
+      <div className="f05-quotes">
+        {freelance.testimonial.map((t, i) => (
+          <blockquote className="f05-quote" data-reveal key={i}>
+            {t.quote}
+            <small>
+              {t.stars} · {t.cite}
+            </small>
+          </blockquote>
+        ))}
+      </div>
       <div className="f05-ledger" data-reveal>
         {ledger.rows.map((r) => (
           <div className="f05-row" key={r.idx}>

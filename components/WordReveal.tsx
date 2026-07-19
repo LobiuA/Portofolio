@@ -40,9 +40,10 @@ export default function WordReveal({
   return (
     <Tag ref={ref} className={`word-reveal${inView ? ' in' : ''} ${className}`.trim()}>
       {splitWords(text).map((w, i) => (
-        <span key={i} className="word-reveal-w" style={{ transitionDelay: `${i * 40}ms` }}>
-          {w}
-          {' '}
+        <span key={i}>
+          <span className="word-reveal-w" style={{ transitionDelay: `${i * 40}ms` }}>
+            {w}
+          </span>{' '}
         </span>
       ))}
     </Tag>

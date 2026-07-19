@@ -15,7 +15,7 @@ export const viewport: Viewport = {
 }
 
 export const metadata: Metadata = {
-  title: 'Tri Muhammad Jidan — Broadcast & Livestream Operator',
+  title: 'Tri Muhammad Jidan — Broadcast Engineer',
   description:
     'Broadcast & livestream operator with 5+ years on live esports production crews — switching, graphics, audio and encoding for Valorant, Mobile Legends, PUBG Mobile and Free Fire events.',
   keywords: [
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: 'Tri Muhammad Jidan' }],
   openGraph: {
-    title: 'Tri Muhammad Jidan — Broadcast & Livestream Operator',
+    title: 'Tri Muhammad Jidan — Broadcast Engineer',
     description:
       'Broadcast & livestream operator with 5+ years on live esports production crews.',
     type: 'website',
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Tri Muhammad Jidan — Broadcast & Livestream Operator',
+    title: 'Tri Muhammad Jidan — Broadcast Engineer',
     description:
       'Broadcast & livestream operator with 5+ years on live esports production crews.',
   },

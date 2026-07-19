@@ -435,11 +435,22 @@ body::after {
   font-family: var(--font-sans); font-size: 13px; letter-spacing: .04em; color: var(--ink);
   background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--bg) 82%, transparent));
 }
-.f05-quote {
-  font-family: var(--font-sans); font-weight: 500; font-size: clamp(22px, 3vw, 36px);
-  line-height: 1.4; max-width: 34ch; margin: 0 auto 80px; text-align: center; color: var(--ink);
+.f05-quotes-label { margin: 0 0 24px; }
+.f05-quotes {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--line); margin: 0 0 80px;
 }
-.f05-quote small { display: block; margin-top: 20px; font-size: 12px; color: var(--ink-2); letter-spacing: .1em; }
+.f05-quote {
+  font-family: var(--font-sans); font-weight: 400; font-size: 15px;
+  line-height: 1.55; padding: 32px; color: var(--ink); text-align: left;
+  display: flex; flex-direction: column;
+}
+.f05-quote + .f05-quote { border-left: 1px solid var(--line); }
+.f05-quote small { margin-top: auto; padding-top: 20px; font-size: 11px; color: var(--ink-2); letter-spacing: .08em; }
+@media (max-width: 860px) {
+  .f05-quotes { grid-template-columns: 1fr; }
+  .f05-quote + .f05-quote { border-left: 0; border-top: 1px solid var(--line); }
+}
 .f05-ledger { border-top: 1px solid var(--line); }
 .f05-row {
   display: grid; grid-template-columns: 44px 1fr auto; gap: 24px; align-items: baseline;
