@@ -481,11 +481,6 @@ body::after {
   transition: opacity .3s var(--ease), filter .3s var(--ease);
 }
 .w03-brand:hover .w03-brand-img { opacity: 1; filter: grayscale(0) brightness(1) contrast(1); }
-/* Dark-on-white JPG logos: invert swaps bg→dark + mark→light. No brightness needed. */
-.w03-brand-invert { filter: grayscale(1) invert(1) contrast(1.05); }
-.w03-brand:hover .w03-brand-invert { filter: grayscale(0) invert(1) contrast(1); }
-/* ponytail: screen blend drops the inverted black box on the near-black page; add when bg tokens go lighter than the mark */
-.w03-brands-row:has(.w03-brand-invert) .w03-brand-invert { mix-blend-mode: screen; }
 
 .f05-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 80px; }
 .f05-card {

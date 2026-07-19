@@ -124,7 +124,7 @@ export default function WorkSlider03() {
                 width={160}
                 height={48}
                 style={{ objectFit: 'contain' }}
-                className={lg.invert ? 'w03-brand-img w03-brand-invert' : 'w03-brand-img'}
+                className="w03-brand-img"
               />
             </div>
           ))}
