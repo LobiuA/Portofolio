@@ -12,4 +12,7 @@ export const WORK_BRANDS: LogoItem[] = [
   { name: 'Garena', src: '/logos/garena.png' },
   { name: 'PUBG Mobile', src: '/logos/pubg-mobile.png' },
   { name: 'Predator League', src: '/logos/predator-league.png' },
+  { name: 'Tachartas', src: '/logos/tachartas.png' },
+  { name: 'Thrayer Trophy', src: '/logos/thrayer-trophy.webp' },
+  { name: 'Bermuda Race', src: '/logos/bermuda-race.png' },
 ]
