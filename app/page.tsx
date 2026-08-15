@@ -1,7 +1,7 @@
 // app/page.tsx
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState } from 'react'
 import SmoothScrollProvider from '@/components/SmoothScrollProvider'
 import PortfolioChrome from '@/components/PortfolioChrome'
 import WordIntro from '@/components/WordIntro'
@@ -15,13 +15,10 @@ import Contact07 from '@/components/Contact07'
 import SiteFooter from '@/components/SiteFooter'
 
 export default function Home() {
-  const [introDone, setIntroDone] = useState(false)
-
-  useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setIntroDone(true)
-    }
-  }, [])
+  const [introDone, setIntroDone] = useState(() =>
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  )
 
   return (
     <>

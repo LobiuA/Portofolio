@@ -10,7 +10,11 @@ export default function Freelance05() {
   const { openLightbox } = usePortfolio()
   return (
     <section className="f05 wrap" id="freelance">
-      <div className="kicker">Freelance</div>
+      <div className="kicker">{freelance.kicker}</div>
+      <div className="f05-intro" data-reveal>
+        <h2>{freelance.heading}</h2>
+        <p>{freelance.sub}</p>
+      </div>
       <div className="f05-stats" data-reveal>
         {freelance.stats.map((s) => (
           <div className="m02-stat" key={s.label}>
@@ -38,7 +42,11 @@ export default function Freelance05() {
               placeholder={blur(c.cover) ? 'blur' : 'empty'}
               blurDataURL={blur(c.cover)}
             />
-            <span className="f05-card-name">{c.name}</span>
+            <span className="f05-card-overlay">
+              <span className="f05-card-name">{c.name}</span>
+              <span className="f05-card-role">{c.pin} · {c.loc}</span>
+              <span className="f05-card-desc">{c.desc}</span>
+            </span>
           </button>
         ))}
       </div>

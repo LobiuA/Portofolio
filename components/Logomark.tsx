@@ -1,6 +1,6 @@
 // components/Logomark.tsx
-// Mark A: J-form + REC timecode dot. Monochrome, currentColor (inherits --ink).
-// Single source geometry — mirrored in app/icon.svg (favicon) at 64u scale.
+// Punctuation monogram: a typographic J followed by a full stop.
+// The period is punctuation, not a broadcast status light.
 
 export default function Logomark({
   size = 28,
@@ -10,22 +10,19 @@ export default function Logomark({
   className?: string
 }) {
   return (
-    <svg
-      width={size}
-      height={size}
-      viewBox="0 0 120 120"
-      fill="none"
+    <span
       className={className}
       aria-hidden="true"
+      style={{
+        display: 'inline-block',
+        fontFamily: 'var(--font-sans)',
+        fontSize: `${size}px`,
+        fontWeight: 500,
+        lineHeight: 0.8,
+        letterSpacing: '-0.1em',
+      }}
     >
-      <path d="M44 30 H84" stroke="currentColor" strokeWidth="10" strokeLinecap="square" />
-      <path
-        d="M74 30 V72 C74 86 63 96 49 96 C39 96 31 90 28 81"
-        stroke="currentColor"
-        strokeWidth="10"
-        strokeLinecap="square"
-      />
-      <circle cx="94" cy="30" r="7" fill="currentColor" />
-    </svg>
+      J<span style={{ color: 'var(--ink-2)', marginLeft: '0.06em' }}>.</span>
+    </span>
   )
 }

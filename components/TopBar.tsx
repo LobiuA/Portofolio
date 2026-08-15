@@ -23,10 +23,14 @@ export default function TopBar() {
   return (
     <>
       <header className={`topbar${scrolled ? ' scrolled' : ''}`}>
-        <a className="topbar-brand" href="#top">
+        <a className="topbar-brand" href="#top" aria-label="Jidan home">
           <Logomark size={22} />
-          JIDAN
         </a>
+        <nav className="topbar-nav">
+          {NAV_LINKS.map((l) => (
+            <a key={l.href} href={l.href}>{l.label}</a>
+          ))}
+        </nav>
         <button
           className="topbar-menu"
           aria-expanded={open}

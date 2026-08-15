@@ -76,9 +76,12 @@ export default function WorkSlider03() {
     <section className="w03" id="work" ref={sectionRef}>
       {/* anchor alias: hero CTA "Watch showreel" (frozen in hero.json) lands here */}
       <span id="showreel" aria-hidden="true" style={{ position: 'absolute', top: 0 }} />
-      <div className="wrap w03-head" style={{ paddingTop: '80px', paddingBottom: '40px' }}>
+      <div className="wrap w03-head">
         <div className="kicker">Selected Work</div>
-        <span className="w03-counter tc">{counter} / {total}</span>
+        <div className="w03-head-meta">
+          <span className="w03-hint">Drag to explore</span>
+          <span className="w03-counter">{counter} / {total}</span>
+        </div>
       </div>
 
       <div className="w03-gallery-wrap">
@@ -90,11 +93,15 @@ export default function WorkSlider03() {
               onClick={() => { if (!draggingRef.current) openLightbox(ev.event) }}
               role="button"
               tabIndex={0}
+              aria-label={`Open ${ev.title} gallery. Role: ${ev.role}${ev.credits?.organizer ? `. Organizer: ${ev.credits.organizer}` : ''}${ev.credits?.tier ? `. Tier: ${ev.credits.tier}` : ''}`}
               onKeyDown={(e) => {
                 if (e.key === 'Enter' || e.key === ' ') openLightbox(ev.event)
               }}
             >
               <div className="w03-cover">
+                {ev.images?.some((im) => Boolean(im.href)) && (
+                  <span className="w03-vod-badge">▶ VOD</span>
+                )}
                 <Image
                   src={img(ev.cover)}
                   alt={ev.title}
@@ -107,8 +114,18 @@ export default function WorkSlider03() {
                 />
               </div>
               <div className="w03-cap">
-                <span className="w03-name">{ev.title}</span>
-                <span className="w03-year"> — {ev.year}</span>
+                <div className="w03-cap-main">
+                  <span className="w03-name">{ev.title}</span>
+                  <span className="w03-year">{ev.year}</span>
+                </div>
+                <div className="w03-proof">
+                  <span className="w03-role">{ev.role}</span>
+                  {ev.credits && (ev.credits.organizer || ev.credits.tier) && (
+                    <span className="w03-credits">
+                      {[ev.credits.organizer, ev.credits.tier].filter(Boolean).join(' · ')}
+                    </span>
+                  )}
+                </div>
               </div>
             </div>
           ))}

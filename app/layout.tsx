@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import { Geist } from 'next/font/google'
 import './globals.css'
 
 const geist = Geist({
@@ -9,12 +9,6 @@ const geist = Geist({
   display: 'swap',
 })
 
-const geistMono = Geist_Mono({
-  variable: '--font-mono',
-  subsets: ['latin'],
-  weight: ['400', '500'],
-  display: 'swap',
-})
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -60,7 +54,7 @@ export default function RootLayout({
     <html
       lang="en"
       data-theme="dark"
-      className={`${geist.variable} ${geistMono.variable}`}
+      className={geist.variable}
       suppressHydrationWarning
     >
       <head>

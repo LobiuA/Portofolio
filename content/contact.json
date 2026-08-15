@@ -1,8 +1,8 @@
 {
-  "kicker": "On Air Next?",
-  "heading": ["Let’s get your", "broadcast running."],
-  "sub": "Got a live show coming up? I take on esports productions, remote vMix consulting, and freelance broadcast work — anywhere in the world, any time zone. Drop me a line, I reply fast.",
-  "availability": "AVAILABLE FOR BOOKINGS · JKT · UTC+7",
+  "kicker": "Available for freelance work",
+  "heading": ["Have a broadcast", "coming up?"],
+  "sub": "Tell me what you’re producing, when it goes live, and where you need support. I work across live esports, remote vMix setups, graphics, audio, and encoding.",
+  "availability": "Based in Jakarta · UTC+7 · Available for remote and live production work",
   "links": [
     { "type": "email", "lbl": "Email", "val": "jidantri14@gmail.com", "href": "mailto:jidantri14@gmail.com" },
     { "type": "whatsapp", "lbl": "WhatsApp", "val": "+62 851-5091-9590", "href": "https://wa.me/6285150919590" },

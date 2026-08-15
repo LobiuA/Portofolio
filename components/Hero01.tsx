@@ -3,17 +3,13 @@ import Image from 'next/image'
 import { siteData } from '@/lib/content'
 
 export default function Hero01() {
-  const { nameLines, role, kicker, headshot, headshotBlur } = siteData.hero
+  const { nameLines, role, kicker, headshot, headshotBlur, stats } = siteData.hero
   return (
     <section className="h01" id="top">
       <div className="h01-meta">
-        <span>{kicker}</span>
-      </div>
-      <div className="h01-cg tc" aria-hidden="true">
-        <span><span className="tc-dot tc-blink" />REC · 00:00:00:00</span>
-        <span>CAM 01 · PGM / PVW</span>
-        <span>ON AIR · 5+ YRS</span>
-        <span>JKT · UTC+7</span>
+        <span>
+          {kicker} · {stats[0].n}{stats[0].plus} {stats[0].label.toLowerCase()} · {role.accent}
+        </span>
       </div>
       <div className="h01-photo" data-reveal>
         <Image
@@ -22,7 +18,7 @@ export default function Hero01() {
           fill
           priority
           sizes="(max-width: 768px) 100vw, 380px"
-          style={{ objectFit: 'cover' }}
+          style={{ objectFit: 'cover', objectPosition: 'top center' }}
           placeholder={headshotBlur ? 'blur' : 'empty'}
           blurDataURL={headshotBlur}
         />

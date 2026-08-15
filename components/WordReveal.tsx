@@ -15,15 +15,15 @@ export default function WordReveal({
 }) {
   const Tag = (as ?? 'p') as ElementType
   const ref = useRef<HTMLElement>(null)
-  const [inView, setInView] = useState(false)
+  const [inView, setInView] = useState(() =>
+    typeof window !== 'undefined' &&
+    window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  )
 
   useEffect(() => {
+    if (inView) return
     const el = ref.current
     if (!el) return
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      setInView(true)
-      return
-    }
     const io = new IntersectionObserver(
       ([e]) => {
         if (e.isIntersecting) {
@@ -35,7 +35,7 @@ export default function WordReveal({
     )
     io.observe(el)
     return () => io.disconnect()
-  }, [])
+  }, [inView])
 
   return (
     <Tag ref={ref} className={`word-reveal${inView ? ' in' : ''} ${className}`.trim()}>

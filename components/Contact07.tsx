@@ -8,14 +8,12 @@ export default function Contact07() {
   const socials = contact.links.filter((l) => l.type !== 'email')
   return (
     <section className="ct07 wrap" id="contact">
-      <div className="kicker">Contact</div>
-      <div className="ct07-avail tc">
-        <span className="tc-dot tc-blink" />
-        {contact.availability}
-      </div>
+      <div className="kicker">{contact.kicker}</div>
+      <div className="ct07-avail">{contact.availability}</div>
       <WordReveal as="h2" className="ct07-h" text={contact.heading.join(' ')} />
+      <p className="ct07-sub">{contact.sub}</p>
       {email && (
-        <a className="ct07-mail" href={email.href}>
+        <a className="ct07-mail" href={email.href} aria-label={`Email ${email.val}`}>
           {email.val}
         </a>
       )}
