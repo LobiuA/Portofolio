@@ -7,6 +7,7 @@
     { "val": "valorant", "label": "Valorant" },
     { "val": "mlbb", "label": "Mobile Legends" },
     { "val": "pubg", "label": "PUBG Mobile" },
+    { "val": "hok", "label": "Honor of Kings" },
     { "val": "freefire", "label": "Free Fire" },
     { "val": "multi", "label": "Multi-title" }
   ],
@@ -21,6 +22,8 @@
     { "val": "tech", "label": "Technical Support" },
     { "val": "td", "label": "Technical Director" },
     { "val": "stream", "label": "Stream Engineer" }
+    ,{ "val": "highlight", "label": "Highlight Operator" }
+    ,{ "val": "replay-director", "label": "Replay Director / Operator" }
   ],
   "events": [
     {
@@ -115,6 +118,39 @@
         { "src": "asc-1", "caption": "Ascend to Greatness talkshow desk" },
         { "src": "asc-2", "caption": "Replay Operator — broadcast credits" },
         { "src": "asc-3", "caption": "In-game replay — spike carrier down" }
+      ]
+    },
+    {
+      "event": "ikl-fall-2025", "game": "hok", "roles": ["stream"], "cover": "new-events/ikl-fall-2025",
+      "flags": [{ "label": "Offline" }, { "label": "Honor of Kings" }],
+      "year": "Sep–Oct 2025 · Jakarta", "title": "Honor of Kings: IKL Fall 2025", "role": "Stream Engineer",
+      "employer": "One Up Organizer",
+      "credits": { "platform": "YouTube", "tier": "Offline event", "viewers": "—" },
+      "galleryTitle": "Honor of Kings: IKL Fall 2025",
+      "images": [
+        { "src": "new-events/ikl-fall-2025", "caption": "Official broadcast thumbnail / event reference", "href": "https://www.youtube.com/watch?v=2afEN2JGuic&t=9177s" }
+      ]
+    },
+    {
+      "event": "pmpl-id-fall-finals-2026", "game": "pubg", "roles": ["highlight"], "cover": "new-events/pmpl-id-fall-finals-2026",
+      "flags": [{ "label": "Offline" }, { "label": "PUBG Mobile" }],
+      "year": "Aug 2026 · Manado", "title": "PMPL ID Fall Finals 2026", "role": "Highlight Operator",
+      "employer": "One Up Organizer",
+      "credits": { "platform": "YouTube", "tier": "Offline event", "viewers": "—" },
+      "galleryTitle": "PMPL ID Fall Finals 2026",
+      "images": [
+        { "src": "new-events/pmpl-id-fall-finals-2026", "caption": "Official broadcast thumbnail / event reference", "href": "https://www.youtube.com/watch?v=K_h3iQT3yI8" }
+      ]
+    },
+    {
+      "event": "vct-game-changers-pacific-2026", "game": "valorant", "roles": ["replay-director"], "cover": "new-events/vct-game-changers-pacific-2026",
+      "flags": [{ "label": "Offline" }, { "label": "Valorant" }],
+      "year": "Sep 2026 · Bali", "title": "VCT Game Changers Pacific 2026", "role": "Replay Director / Operator",
+      "employer": "One Up Organizer",
+      "credits": { "platform": "YouTube", "tier": "Offline event", "viewers": "—" },
+      "galleryTitle": "VCT Game Changers Pacific 2026",
+      "images": [
+        { "src": "new-events/vct-game-changers-pacific-2026", "caption": "Official broadcast thumbnail / event reference", "href": "https://www.youtube.com/watch?v=EqMONeks0o8&t=23119s" }
       ]
     },
     {

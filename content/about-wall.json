@@ -1,0 +1,166 @@
+{
+  "photos": [
+    {
+      "src": "about/hero-01-controlroom-wall",
+      "w": 960,
+      "h": 720,
+      "alt": "Control room multiviewer wall with tally lights live"
+    },
+    {
+      "src": "about/hero-02-controlroom-panel",
+      "w": 960,
+      "h": 720,
+      "alt": "Operators at the ATEM panel under the multiviewer"
+    },
+    {
+      "src": "about/hero-03-controlroom-ffws",
+      "w": 960,
+      "h": 1280,
+      "alt": "FFWS 2025 control room, monitor showing ON AIR"
+    },
+    {
+      "src": "about/hw-01-atem-rohub",
+      "w": 960,
+      "h": 1280,
+      "alt": "Close-up of a Blackmagic ATEM router"
+    },
+    {
+      "src": "about/hw-02-waveform-monitor",
+      "w": 960,
+      "h": 1280,
+      "alt": "HDR waveform monitor with running timecode"
+    },
+    {
+      "src": "about/hw-03-broadcast-rack",
+      "w": 960,
+      "h": 1280,
+      "alt": "Broadcast rack with multiviewer, ATEM and PTZ cameras"
+    },
+    {
+      "src": "about/hw-04-operator-desk",
+      "w": 720,
+      "h": 1280,
+      "alt": "Operator desk with tournament control and mixer"
+    },
+    {
+      "src": "about/tex-01-cable-bundle",
+      "w": 960,
+      "h": 1280,
+      "alt": "Bundle of power and signal cables"
+    },
+    {
+      "src": "about/work-01-operator-hoodie",
+      "w": 960,
+      "h": 1280,
+      "alt": "Jidan on headset at the operator desk"
+    },
+    {
+      "src": "about/work-02-obs-drone",
+      "w": 960,
+      "h": 720,
+      "alt": "OBS and drone room, operator at the desk"
+    },
+    {
+      "src": "about/work-03-controlroom-row",
+      "w": 960,
+      "h": 720,
+      "alt": "Row of operators in the control room"
+    },
+    {
+      "src": "about/work-04-controlroom-mall",
+      "w": 960,
+      "h": 720,
+      "alt": "Control room set up in a mall atrium"
+    },
+    {
+      "src": "about/work-05-operator-overview",
+      "w": 720,
+      "h": 1280,
+      "alt": "Operator seen from behind, venue below"
+    },
+    {
+      "src": "about/work-06-crew-focus",
+      "w": 960,
+      "h": 1280,
+      "alt": "Crew focused at the desk in warm light"
+    },
+    {
+      "src": "about/work-07-crew-desks",
+      "w": 960,
+      "h": 641,
+      "alt": "Three crew members at their workstations"
+    },
+    {
+      "src": "about/stage-01-arena-truss",
+      "w": 960,
+      "h": 1280,
+      "alt": "Arena seen from the back, truss and orange light"
+    },
+    {
+      "src": "about/stage-02-predator-arena",
+      "w": 960,
+      "h": 1280,
+      "alt": "Predator League arena with the big screen and crowd"
+    },
+    {
+      "src": "about/stage-03-spotlight-bw",
+      "w": 854,
+      "h": 1280,
+      "alt": "Single spotlight on stage, black and white"
+    },
+    {
+      "src": "about/stage-04-crowd-wide",
+      "w": 960,
+      "h": 641,
+      "alt": "Crowd facing the main stage"
+    },
+    {
+      "src": "about/stage-05-truss-sinpris",
+      "w": 960,
+      "h": 1707,
+      "alt": "Stage truss at a SIN PRIS GAMING event"
+    },
+    {
+      "src": "about/stage-06-screens-dark",
+      "w": 960,
+      "h": 1280,
+      "alt": "Dark stage with lit screens"
+    },
+    {
+      "src": "about/venue-01-victory-booth",
+      "w": 960,
+      "h": 720,
+      "alt": "VICTORY booth in a mall atrium with rigging"
+    },
+    {
+      "src": "about/cred-01-prod-team",
+      "w": 960,
+      "h": 1280,
+      "alt": "PROD TEAM lanyard pass for FFWS 2025"
+    },
+    {
+      "src": "about/cred-02-crew-trophy",
+      "w": 960,
+      "h": 1280,
+      "alt": "Two crew members with the trophy"
+    },
+    {
+      "src": "about/cred-03-crew-three",
+      "w": 960,
+      "h": 1280,
+      "alt": "Three crew members wearing lanyards"
+    },
+    {
+      "src": "about/crew-01-group-realme",
+      "w": 960,
+      "h": 641,
+      "alt": "Crew group photo under the realme banner"
+    },
+    {
+      "src": "about/portrait-01-tattoo",
+      "w": 960,
+      "h": 720,
+      "alt": "Portrait of Jidan"
+    }
+  ]
+}

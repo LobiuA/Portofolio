@@ -1,28 +1,18 @@
 // components/Logomark.tsx
-// Punctuation monogram: a typographic J followed by a full stop.
-// The period is punctuation, not a broadcast status light.
-
+// CRT Signal-Warp "TJ" monogram (locked asset, no capsule wrapper).
 export default function Logomark({
-  size = 28,
   className,
 }: {
-  size?: number
   className?: string
 }) {
   return (
-    <span
-      className={className}
-      aria-hidden="true"
-      style={{
-        display: 'inline-block',
-        fontFamily: 'var(--font-sans)',
-        fontSize: `${size}px`,
-        fontWeight: 500,
-        lineHeight: 0.8,
-        letterSpacing: '-0.1em',
-      }}
-    >
-      J<span style={{ color: 'var(--ink-2)', marginLeft: '0.06em' }}>.</span>
-    </span>
+    <img
+      className={className ? `logomark ${className}` : 'logomark'}
+      src="/hero-lanyard/logo-tj.svg"
+      alt="TJ"
+      width={72}
+      height={72}
+      draggable={false}
+    />
   )
 }

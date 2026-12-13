@@ -33,6 +33,7 @@ export default function OverlayMenu({
   return (
     <div
       ref={ref}
+      id="overlay-menu"
       className={`overlay-menu${open ? ' open' : ''}`}
       role="dialog"
       aria-modal="true"

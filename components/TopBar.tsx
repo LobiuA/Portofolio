@@ -1,4 +1,6 @@
 // components/TopBar.tsx
+// Fixed header: CRT TJ mark left, red MENU capsule right (no full navbar —
+// the frozen design keeps the top clean for the hanging lanyard strap).
 'use client'
 
 import { useEffect, useState } from 'react'
@@ -24,20 +26,17 @@ export default function TopBar() {
     <>
       <header className={`topbar${scrolled ? ' scrolled' : ''}`}>
         <a className="topbar-brand" href="#top" aria-label="Jidan home">
-          <Logomark size={22} />
+          <Logomark />
         </a>
-        <nav className="topbar-nav">
-          {NAV_LINKS.map((l) => (
-            <a key={l.href} href={l.href}>{l.label}</a>
-          ))}
-        </nav>
         <button
           className="topbar-menu"
           aria-expanded={open}
+          aria-controls="overlay-menu"
           aria-label="Open menu"
           onClick={() => setOpen(true)}
         >
-          Menu
+          <span>MENU</span>
+          <i className="topbar-menu-bars" aria-hidden="true" />
         </button>
       </header>
       <OverlayMenu open={open} onClose={() => setOpen(false)} links={NAV_LINKS} email={email} />

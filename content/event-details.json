@@ -1,0 +1,141 @@
+{
+  "_note": "DRAFT placeholders generated from each event's role. Owner must correct every entry, then set \"draft\": false. Keys match `event` in work.json and `idx` (ledger-XX) in ledger.json.",
+  "events": {
+    "toronto": {
+      "draft": true,
+      "scope": "Live CG / graphics playout for the international broadcast feed.",
+      "jobDesk": [
+        "Run lower thirds, scorebugs and transitions in vMix on the director's call",
+        "Update team, player and match data between maps",
+        "Rehearse graphic cues against the show rundown before going live"
+      ],
+      "tools": ["vMix"]
+    },
+    "bangkok": {
+      "draft": true,
+      "scope": "Broadcast audio for the stage, analyst desk and in-game sources.",
+      "jobDesk": [
+        "Mix caster, host and in-game audio for the live program",
+        "Manage talent mic levels and talkback / IFB",
+        "Monitor loudness and fix audio problems while on air"
+      ]
+    },
+    "pacific": {
+      "draft": true,
+      "scope": "Graphics playout and broadcast audio across Stage 1 and Stage 2.",
+      "jobDesk": [
+        "Play out live graphics on the director's call",
+        "Mix caster, desk and in-game audio",
+        "Keep graphics data and audio presets ready for each match day"
+      ]
+    },
+    "lcq": {
+      "draft": true,
+      "scope": "Technical direction of the live program feed.",
+      "jobDesk": [
+        "Switch the live program on the vision mixer",
+        "Lead the technical crew through the rundown and cue calls",
+        "Check signal flow and backups before every show"
+      ]
+    },
+    "vcs": {
+      "draft": true,
+      "scope": "Technical direction of the live program feed for the Split 2 Final.",
+      "jobDesk": [
+        "Switch the live program on the vision mixer",
+        "Lead the technical crew through the rundown and cue calls",
+        "Check signal flow and backups before every show"
+      ]
+    },
+    "ffws": {
+      "draft": true,
+      "scope": "Stream delivery of the world championship to the broadcast platforms.",
+      "jobDesk": [
+        "Set up and monitor encoders and stream outputs",
+        "Keep bitrate, latency and audio/video sync stable during the show",
+        "Run failover to the backup stream when needed"
+      ]
+    },
+    "m3": {
+      "draft": true,
+      "scope": "Encoding and stream output for the world championship broadcast.",
+      "jobDesk": [
+        "Configure encoders and outputs to each platform",
+        "Monitor stream health through the whole broadcast day",
+        "Coordinate with the platform team on stream issues"
+      ]
+    },
+    "ascension": {
+      "draft": true,
+      "scope": "Live replays and highlight packages for the broadcast.",
+      "jobDesk": [
+        "Clip key moments and play replays on the director's call",
+        "Prepare highlight packages between rounds and maps",
+        "Log notable plays for end-of-match recaps"
+      ]
+    },
+    "ikl-fall-2025": {
+      "draft": true,
+      "scope": "Stream delivery for the offline league season.",
+      "jobDesk": [
+        "Set up and monitor encoders and stream outputs",
+        "Keep stream quality stable through each match day",
+        "Run failover to the backup stream when needed"
+      ]
+    },
+    "pmpl-id-fall-finals-2026": {
+      "draft": true,
+      "scope": "Highlight capture and playback for the finals broadcast.",
+      "jobDesk": [
+        "Capture and cut highlight clips during matches",
+        "Deliver highlight reels for breaks and recaps",
+        "Work with the director on which moments go on air"
+      ]
+    },
+    "vct-game-changers-pacific-2026": {
+      "draft": true,
+      "scope": "Leading the replay team for the live broadcast.",
+      "jobDesk": [
+        "Lead the replay operators and choose replay angles",
+        "Call and play replays in sync with the director",
+        "Build end-of-map highlight packages"
+      ]
+    },
+    "predator": {
+      "draft": true,
+      "scope": "On-site technical support for players and the broadcast crew.",
+      "jobDesk": [
+        "Set up and maintain player PCs, network and peripherals",
+        "Fix technical problems on stage during matches",
+        "Support the broadcast crew with on-site troubleshooting"
+      ]
+    },
+    "arena": {
+      "draft": true,
+      "scope": "In-game observing and league operation.",
+      "jobDesk": [
+        "Control the in-game spectator camera to follow the action",
+        "Run the lobby setup, pauses and match results",
+        "Coordinate key fights with the director"
+      ]
+    },
+    "mpl": {
+      "draft": true,
+      "scope": "Encoding and stream output for the invitational broadcast.",
+      "jobDesk": [
+        "Configure encoders and outputs to each platform",
+        "Monitor stream health during the broadcast",
+        "Coordinate with the production team on stream issues"
+      ]
+    },
+    "pmpl": {
+      "draft": true,
+      "scope": "In-game observing and league operation.",
+      "jobDesk": [
+        "Control the in-game spectator camera to follow the action",
+        "Run the lobby setup, pauses and match results",
+        "Coordinate key fights with the director"
+      ]
+    }
+  }
+}

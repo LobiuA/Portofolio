@@ -1,5 +1,7 @@
 // components/Manifesto02.tsx
-import Image from 'next/image'
+// (03) About, laid out like the reference: one large statement, a hairline with a crosshair,
+// then a badge on the left and the bio on the right. Copy comes from about.json unchanged;
+// the second paragraph is split by sentence so its opener joins the statement.
 import { siteData } from '@/lib/content'
 import WordReveal from '@/components/WordReveal'
 
@@ -7,49 +9,41 @@ const stripTags = (s: string) => s.replace(/<[^>]+>/g, '').replace(/&amp;/g, '&'
 
 export default function Manifesto02() {
   const { about, hero } = siteData
-  const statement = stripTags(about.paras[0])
+  const sentences = stripTags(about.paras.slice(1).join(' ')).split(/(?<=\.)\s+/).filter(Boolean)
+  const statement = [stripTags(about.paras[0]), sentences[0]].filter(Boolean).join(' ')
+  const rest = sentences.slice(1)
+  const half = Math.ceil(rest.length / 2)
+  const bio = [rest.slice(0, half).join(' '), rest.slice(half).join(' ')].filter(Boolean)
+  const years = hero.stats[0]
+
   return (
-    <section className="m02 wrap" id="about">
-      <div className="kicker">About</div>
-      <WordReveal as="blockquote" className="m02-statement" text={statement} />
-      <div className="m02-cols">
-        <div className="m02-photo" data-reveal>
-          <Image
-            src={about.portrait}
-            alt="Tri Muhammad Jidan"
-            fill
-            sizes="(max-width: 700px) 100vw, 320px"
-            style={{ objectFit: 'cover' }}
-            placeholder={about.portraitBlur ? 'blur' : 'empty'}
-            blurDataURL={about.portraitBlur}
-          />
-        </div>
-        <div className="m02-bio">
-          {about.paras.slice(1).map((p, i) => (
-            <p key={i} data-reveal dangerouslySetInnerHTML={{ __html: p }} />
-          ))}
-          {about.chips && about.chips.length > 0 && (
-            <div className="m02-chips" data-reveal>
-              <h4>{about.interestsLabel || 'Interests'}</h4>
-              <div className="m02-chips-list">
-                {about.chips.map((c: string) => (
-                  <span key={c} className="m02-chip">
-                    {c}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
-          <div className="m02-stats" data-reveal>
-            {hero.stats.map((s) => (
-              <div className="m02-stat" key={s.label}>
-                <span className="m02-num">
-                  {s.n}
-                  {s.plus}
-                </span>
-                <span className="m02-lbl">{s.label}</span>
-              </div>
+    <section className="m02" id="about">
+      <div className="m02-in">
+        <div className="kicker"><span className="kicker-no">(03)</span>About</div>
+        <WordReveal as="blockquote" className="m02-statement" text={statement} />
+
+        <div className="m02-rule" aria-hidden="true"><span /><i>+</i><span /></div>
+
+        <div className="m02-lower">
+          <div className="m02-badge" data-reveal>
+            <span className="m02-badge-red">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" />
+                <ellipse cx="12" cy="12" rx="4" ry="9" />
+                <path d="M3.5 9.5h17M3.5 14.5h17" />
+              </svg>
+              <span>Est. 2019</span>
+            </span>
+            <span className="m02-badge-txt">
+              {years ? `${years.n}${years.plus} ${years.label}.` : 'Based in Jakarta, working globally.'}
+            </span>
+          </div>
+
+          <div className="m02-bio">
+            {bio.map((p, i) => (
+              <p key={i} data-reveal>{p}</p>
             ))}
+            <a className="m02-connect" href="#contact" data-reveal>Let&rsquo;s connect</a>
           </div>
         </div>
       </div>

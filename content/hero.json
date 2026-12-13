@@ -6,14 +6,14 @@
     "accent": "live esports broadcasts",
     "post": " — switching, graphics, audio & encoding."
   },
-  "lede": "Five years and hundreds of live matches later — Valorant, Mobile Legends, PUBG Mobile, Free Fire. From scrappy regional qualifiers to the big international Masters stages, I’m the one keeping the show on air.",
+  "lede": "Seven years and hundreds of live matches later — Valorant, Mobile Legends, PUBG Mobile, Free Fire. From scrappy regional qualifiers to the big international Masters stages, I’m the one keeping the show on air.",
   "cta": [
     { "label": "Watch showreel", "href": "#showreel", "primary": true },
     { "label": "View event work", "href": "#work", "primary": false }
   ],
   "headshot": "headshot",
   "stats": [
-    { "n": "5", "plus": "+", "label": "Years in production" },
+    { "n": "7", "plus": "+", "label": "Years in production" },
     { "n": "30", "plus": "+", "label": "Events crewed" },
     { "n": "4", "plus": "", "label": "Int'l stages" }
   ],

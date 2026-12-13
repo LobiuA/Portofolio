@@ -9,7 +9,7 @@ export default function Capabilities04() {
   if (CAP_GROUPS.length === 0) return null
   return (
     <section className="c04 wrap" id="capabilities">
-      <div className="kicker">Capabilities</div>
+      <div className="kicker"><span className="kicker-no">(04)</span>Capabilities</div>
       <div className="c04-acc">
         {CAP_GROUPS.map((g, idx) => (
           <div key={g.title} className={`c04-item${idx === open ? ' open' : ''}`}>

@@ -3,9 +3,10 @@
 // OverlayMenu + SiteFooter. Deliberately NOT siteData.nav — general.json's nav
 // still points at removed sections and content is frozen.
 export const NAV_LINKS: { label: string; href: string }[] = [
-  { label: 'Work', href: '#work' },
   { label: 'About', href: '#about' },
-  { label: 'Capabilities', href: '#capabilities' },
+  { label: 'Services', href: '#services' },
+  { label: 'Work', href: '#work' },
+  { label: 'Clients', href: '#clients' },
   { label: 'Freelance', href: '#freelance' },
   { label: 'Contact', href: '#contact' },
 ]

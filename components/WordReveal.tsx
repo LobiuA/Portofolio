@@ -15,10 +15,9 @@ export default function WordReveal({
 }) {
   const Tag = (as ?? 'p') as ElementType
   const ref = useRef<HTMLElement>(null)
-  const [inView, setInView] = useState(() =>
-    typeof window !== 'undefined' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  )
+  // Same first render on server and browser. CSS already shows the words under
+  // reduced motion; the observer adds `in` when the heading scrolls into view.
+  const [inView, setInView] = useState(false)
 
   useEffect(() => {
     if (inView) return

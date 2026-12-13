@@ -8,7 +8,7 @@ export default function Contact07() {
   const socials = contact.links.filter((l) => l.type !== 'email')
   return (
     <section className="ct07 wrap" id="contact">
-      <div className="kicker">{contact.kicker}</div>
+      <div className="kicker"><span className="kicker-no">(08)</span>{contact.kicker}</div>
       <div className="ct07-avail">{contact.availability}</div>
       <WordReveal as="h2" className="ct07-h" text={contact.heading.join(' ')} />
       <p className="ct07-sub">{contact.sub}</p>

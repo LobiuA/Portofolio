@@ -77,7 +77,7 @@ export default function WorkSlider03() {
       {/* anchor alias: hero CTA "Watch showreel" (frozen in hero.json) lands here */}
       <span id="showreel" aria-hidden="true" style={{ position: 'absolute', top: 0 }} />
       <div className="wrap w03-head">
-        <div className="kicker">Selected Work</div>
+        <div className="kicker"><span className="kicker-no">(03)</span>Selected Work</div>
         <div className="w03-head-meta">
           <span className="w03-hint">Drag to explore</span>
           <span className="w03-counter">{counter} / {total}</span>
