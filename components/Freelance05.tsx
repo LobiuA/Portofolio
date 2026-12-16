@@ -7,60 +7,60 @@ import { siteData, img, blur } from '@/lib/content'
 import { usePortfolio } from '@/components/PortfolioChrome'
 
 export default function Freelance05() {
-  const { freelance, ledger } = siteData
+  const { freelance } = siteData
   const { openLightbox } = usePortfolio()
   return (
     <section className="f05 wrap" id="freelance">
-      <div className="kicker"><span className="kicker-no">(07)</span>{freelance.kicker}</div>
-      <div className="f05-intro" data-reveal>
-        <h2>{freelance.heading}</h2>
-        <p>{freelance.sub}</p>
+      <div className="f05-top">
+        <div className="f05-head">
+          <div className="kicker"><span className="kicker-no">(07)</span>{freelance.kicker}</div>
+          <h2 className="f05-title">{freelance.kicker.split(' · ')[0]}</h2>
+        </div>
+        <div className="f05-main">
+          <div className="f05-intro" data-reveal>
+            <h3>{freelance.heading}</h3>
+            <p>{freelance.sub}</p>
+          </div>
+          <div className="f05-list">
+            {freelance.clients.map((c) => (
+              <button
+                key={c.event}
+                type="button"
+                className="f05-client"
+                data-reveal
+                onClick={() => openLightbox(c.event)}
+                aria-label={`Open ${c.name} gallery`}
+              >
+                <span className="f05-oval">
+                  <Image
+                    src={img(c.cover)}
+                    alt=""
+                    fill
+                    sizes="(max-width: 700px) 132px, 157px"
+                    style={{ objectFit: 'cover' }}
+                    placeholder={blur(c.cover) ? 'blur' : 'empty'}
+                    blurDataURL={blur(c.cover)}
+                  />
+                </span>
+                <span className="f05-id">
+                  <span className="f05-name">{c.name}</span>
+                  <span className="f05-role">{c.pin} · {c.loc}</span>
+                </span>
+                <span className="f05-desc">{c.desc}</span>
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
-      <div className="f05-stats" data-reveal>
+      <dl className="f05-stats" data-reveal>
         {freelance.stats.map((s) => (
-          <div className="m02-stat" key={s.label}>
-            <span className="m02-num">{s.n}{s.plus}</span>
-            <span className="m02-lbl">{s.label}</span>
+          <div className="f05-stat" key={s.label}>
+            <dt>{s.label}</dt>
+            <dd>{s.n}{s.plus}</dd>
           </div>
         ))}
-      </div>
-
-      <div className="f05-grid">
-        {freelance.clients.map((c) => (
-          <button
-            key={c.event}
-            className="f05-card"
-            data-reveal
-            onClick={() => openLightbox(c.event)}
-            aria-label={`Open ${c.name} gallery`}
-          >
-            <Image
-              src={img(c.cover)}
-              alt={c.name}
-              fill
-              sizes="(max-width: 700px) 100vw, 50vw"
-              style={{ objectFit: 'cover' }}
-              placeholder={blur(c.cover) ? 'blur' : 'empty'}
-              blurDataURL={blur(c.cover)}
-            />
-            <span className="f05-card-overlay">
-              <span className="f05-card-name">{c.name}</span>
-              <span className="f05-card-role">{c.pin} · {c.loc}</span>
-              <span className="f05-card-desc">{c.desc}</span>
-            </span>
-          </button>
-        ))}
-      </div>
+      </dl>
       <Testimonials label={freelance.testimonialLabel} items={freelance.testimonial} />
-      <div className="f05-ledger" data-reveal>
-        {ledger.rows.map((r) => (
-          <div className="f05-row" key={r.idx}>
-            <span className="f05-y">{r.idx}</span>
-            <span>{r.title}</span>
-            <span className="f05-meta">{r.meta}</span>
-          </div>
-        ))}
-      </div>
     </section>
   )
 }

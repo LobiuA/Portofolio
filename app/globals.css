@@ -536,12 +536,6 @@ body::after {
   .m02-stats .m02-stat:last-child .m02-num { font-size: 44px; }
 }
 
-/* freelance stats strip — reuses .m02-stat rows */
-.f05-stats { border-top: 1px solid var(--line); margin-bottom: 48px; }
-.f05-stats .m02-stat { padding: 14px 0; }
-.f05-stats .m02-num { font-size: 24px; }
-@media (max-width: 700px) { .f05-stats .m02-num { font-size: 20px; } }
-
 /* ============================================================
    03 WORK SLIDER
    ============================================================ */
@@ -649,15 +643,16 @@ body::after {
 /* ============================================================
    05 FREELANCE
    ============================================================ */
-.f05 { padding-block: clamp(72px, 9vw, 120px); }
-.f05 .kicker { margin-bottom: 40px; }
-.f05-intro { max-width: 720px; margin: -8px 0 56px; }
-.f05-intro h2 {
-  font-family: var(--font-sans); font-weight: 600;
-  font-size: clamp(30px, 4.5vw, 58px); line-height: 1.08; letter-spacing: -.02em;
-  text-wrap: balance;
+.f05.wrap { max-width: 1680px; scroll-margin-top: 36px; padding-block: clamp(72px, 9vw, 140px); }
+.f05 .kicker { margin-bottom: 0; }
+.f05-top { display: grid; grid-template-columns: minmax(0, 10fr) minmax(0, 23fr); gap: 48px; align-items: start; }
+.f05-title {
+  margin: 6px 0 0; font-family: var(--font-display); font-weight: 400; text-transform: uppercase;
+  color: var(--ink); font-size: clamp(64px, 6.8vw, 130px); line-height: .88;
 }
-.f05-intro p { margin-top: 22px; color: var(--ink-2); font-size: clamp(16px, 1.8vw, 19px); line-height: 1.7; max-width: 60ch; }
+.f05-intro { max-width: 620px; margin-bottom: 56px; }
+.f05-intro h3 { margin: 0; font-family: var(--font-sans); font-weight: 400; font-size: clamp(22px, 1.8vw, 34px); line-height: 1.1; letter-spacing: -.02em; color: var(--ink); text-wrap: balance; }
+.f05-intro p { text-wrap: balance; margin: 16px 0 0; color: var(--ink-2); font-size: 16px; line-height: 1.4; }
 .w03-brands { padding-top: 56px; padding-bottom: 80px; border-top: 1px solid var(--line); margin-top: 48px; }
 .w03-brands-label { margin-bottom: 28px; }
 /* ponytail: grid auto-fill = kolom seragam, no overlap; cel dipisah via opacity (no size diff) */
@@ -704,26 +699,32 @@ body::after {
 }
 .w03-brand:hover .w03-brand-img { opacity: 1; filter: grayscale(0.3) brightness(1.3) contrast(1); }
 
-.f05-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 80px; }
-.f05-card {
-  position: relative; aspect-ratio: 4/3; border: 1px solid var(--line); overflow: hidden;
-  background: var(--bg-2); cursor: pointer; padding: 0; display: block; text-align: left;
+.f05-list { display: grid; gap: 4px; }
+.f05-client {
+  display: grid; grid-template-columns: 157px minmax(0, 1fr) minmax(0, 1.15fr); gap: 32px; align-items: center;
+  width: 100%; padding: 32px 36px; border: 1px solid var(--bg-surface); border-radius: 4px;
+  background: var(--bg-2); color: var(--ink); font-family: var(--font-sans); text-align: left; cursor: pointer;
 }
-.f05-card img { filter: grayscale(1); transition: filter 0.6s var(--ease); }
-.f05-card:hover img { filter: grayscale(0); }
-.f05-card-overlay {
-  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: 16px 20px;
-  display: flex; flex-direction: column; align-items: flex-start; gap: 5px;
-  color: var(--ink); background: linear-gradient(180deg, transparent 0%, color-mix(in srgb, var(--bg) 88%, transparent) 34%, var(--bg) 100%);
+.f05-client:hover { background: var(--bg-surface); }
+.f05-client:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
+.f05-oval { position: relative; display: block; width: 157px; height: 105px; border-radius: 50%; overflow: hidden; background: var(--bg-surface); }
+.f05-id { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.f05-name { font-size: clamp(22px, 1.55vw, 30px); line-height: 1.1; letter-spacing: -.02em; text-wrap: balance; }
+.f05-role { text-wrap: balance; font-family: var(--font-mono); font-size: 12px; line-height: 1.5; color: var(--ink-2); }
+.f05-desc { text-wrap: pretty; font-size: 16px; line-height: 1.4; color: var(--ink-2); }
+.f05-stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px; margin: 80px 0; }
+.f05-stat { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 12px; }
+.f05-stat dt { font-family: var(--font-mono); font-size: 12px; line-height: 1.5; letter-spacing: .06em; text-transform: uppercase; color: var(--ink-2); }
+.f05-stat dd { margin: 0; font-family: var(--font-display); font-size: clamp(64px, 6.8vw, 130px); line-height: .88; text-transform: uppercase; color: var(--ink); }
+@media (max-width: 1100px) { .f05-top { grid-template-columns: minmax(0, 1fr); gap: 40px; } }
+@media (max-width: 900px) { .f05-client { grid-template-columns: 157px minmax(0, 1fr); row-gap: 16px; } .f05-desc { grid-column: -2 / -1; } }
+@media (max-width: 700px) {
+  .f05-intro { margin-bottom: 36px; }
+  .f05-client { grid-template-columns: minmax(0, 1fr); gap: 18px; padding: 24px 20px; }
+  .f05-oval { width: 132px; height: 88px; }
+  .f05-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 20px; margin: 56px 0; }
 }
-.f05-card-name { font-family: var(--font-sans); font-size: 15px; line-height: 1.25; letter-spacing: .01em; }
-.f05-card-role { font-family: var(--font-sans); font-size: 11px; line-height: 1.4; color: var(--ink-2); }
-.f05-card-desc {
-  max-width: 58ch; font-family: var(--font-sans); font-size: 12px; line-height: 1.45; color: var(--ink-2);
-  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
-}
-/* testimonial spotlight (portfolio-jidan-testimonials-01) */
-.f05t { margin-bottom: 80px; }
+.f05t { margin-bottom: 0; }
 .f05 .f05t-label { display: flex; margin: 0 0 28px; padding-bottom: 28px; border-bottom: 1px solid var(--bg-surface); }
 .f05t-body {
   display: grid; grid-template-columns: 352px minmax(0, 1fr); grid-template-rows: auto auto 1fr;
@@ -789,22 +790,6 @@ body::after {
   .f05t-quote cite { font-size: 12px; line-height: 15px; letter-spacing: .03em; }
 }
 @media (prefers-reduced-motion: reduce) { .f05t-quote.is-swap { animation: none; } }
-.f05-ledger { border-top: 1px solid var(--line); }
-.f05-row {
-  display: grid; grid-template-columns: 44px 1fr auto; gap: 24px; align-items: baseline;
-  padding: 16px 0; border-bottom: 1px solid var(--line); font-family: var(--font-sans); font-size: 14px;
-}
-.f05-y { color: var(--ink-3); }
-.f05-meta { color: var(--ink-2); font-size: 12px; letter-spacing: .03em; text-align: right; }
-@media (max-width: 700px) {
-  .f05-grid { grid-template-columns: 1fr; }
-  .f05-row { grid-template-columns: 36px 1fr; }
-  .f05-meta { display: none; }
-  .f05-card { aspect-ratio: 4/3; }
-  .f05-card-overlay { padding: 14px 16px; }
-  .f05-card-desc { -webkit-line-clamp: 3; }
-}
-
 /* ============================================================
    07 CONTACT
    ============================================================ */
