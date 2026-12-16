@@ -3,7 +3,7 @@
 // columns drift at different speeds while the headline stays pinned underneath.
 'use client'
 
-import { useLayoutEffect, useRef } from 'react'
+import { useLayoutEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
@@ -14,6 +14,7 @@ if (typeof window !== 'undefined') gsap.registerPlugin(ScrollTrigger)
 
 type Photo = (typeof wall.photos)[number]
 const byKey = Object.fromEntries(wall.photos.map((p) => [p.src.replace('about/', ''), p])) as Record<string, Photo>
+const bakedImg = (src: string) => `/work/about/performance/${src.replace(/^about\//, '')}.jpg`
 
 // Hand-ordered so neighbours mix control room, hardware, stage and crew.
 const COLUMNS: string[][] = [
@@ -58,8 +59,47 @@ function Pill({ k }: { k: string }) {
   const p = byKey[k]
   return (
     <span className="a02-pill" aria-hidden="true">
-      <Image src={img(p.src)} alt="" fill sizes="220px" style={{ objectFit: 'cover' }} />
+      <Image src={bakedImg(p.src)} alt="" fill sizes="220px" style={{ objectFit: 'cover' }} />
     </span>
+  )
+}
+
+function WallPhoto({ k, ratio }: { k: string; ratio: number }) {
+  const p = byKey[k]
+  const [hovered, setHovered] = useState(false)
+
+  const onEnter = () => {
+    if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      setHovered(true)
+    }
+  }
+
+  return (
+    <figure
+      className="a02-photo"
+      style={{ aspectRatio: `1 / ${ratio}` }}
+      onMouseEnter={onEnter}
+      onMouseLeave={() => setHovered(false)}
+    >
+      <Image
+        src={bakedImg(p.src)}
+        alt={p.alt}
+        fill
+        sizes="(max-width: 800px) 46vw, 25vw"
+        style={{ objectFit: 'cover' }}
+      />
+      {hovered && (
+        <Image
+          src={img(p.src)}
+          alt=""
+          aria-hidden="true"
+          fill
+          sizes="(max-width: 800px) 46vw, 25vw"
+          className="a02-photo-orig"
+          style={{ objectFit: 'cover' }}
+        />
+      )}
+    </figure>
   )
 }
 
@@ -105,20 +145,9 @@ export default function AboutWall02() {
         <div className="a02-track">
           {LAYOUT.map((col, ci) => (
             <div className="a02-col" key={ci}>
-              {col.map(({ k, ratio }) => {
-                const p = byKey[k]
-                return (
-                  <figure className="a02-photo" key={k} style={{ aspectRatio: `1 / ${ratio}` }}>
-                    <Image
-                      src={img(p.src)}
-                      alt={p.alt}
-                      fill
-                      sizes="(max-width: 800px) 46vw, 25vw"
-                      style={{ objectFit: 'cover' }}
-                    />
-                  </figure>
-                )
-              })}
+              {col.map(({ k, ratio }) => (
+                <WallPhoto key={k} k={k} ratio={ratio} />
+              ))}
             </div>
           ))}
         </div>

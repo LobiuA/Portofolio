@@ -1,10 +1,6 @@
 // app/page.tsx
-'use client'
-
-import { useState } from 'react'
 import SmoothScrollProvider from '@/components/SmoothScrollProvider'
 import PortfolioChrome from '@/components/PortfolioChrome'
-import WordIntro from '@/components/WordIntro'
 import TopBar from '@/components/TopBar'
 import Hero01 from '@/components/Hero01'
 import AboutWall02 from '@/components/AboutWall02'
@@ -17,29 +13,22 @@ import Contact07 from '@/components/Contact07'
 import SiteFooter from '@/components/SiteFooter'
 
 export default function Home() {
-  // Same first render on server and browser. Reduced motion is handled by CSS
-  // (hides .word-intro before hydration) and by WordIntro's effect (calls onDone).
-  const [introDone, setIntroDone] = useState(false)
-
   return (
-    <>
-      {!introDone && <WordIntro onDone={() => setIntroDone(true)} />}
-      <SmoothScrollProvider>
-        <PortfolioChrome>
-          <TopBar />
-          <main id="main-content">
-            <Hero01 />
-            <AboutWall02 />
-            <Manifesto02 />
-            <Services04 />
-            <LanyardShowcase03 />
-            <Clients06 />
-            <Freelance05 />
-            <Contact07 />
-          </main>
-          <SiteFooter />
-        </PortfolioChrome>
-      </SmoothScrollProvider>
-    </>
+    <SmoothScrollProvider>
+      <PortfolioChrome>
+        <TopBar />
+        <main id="main-content">
+          <Hero01 />
+          <AboutWall02 />
+          <Manifesto02 />
+          <Services04 />
+          <LanyardShowcase03 />
+          <Clients06 />
+          <Freelance05 />
+          <Contact07 />
+        </main>
+        <SiteFooter />
+      </PortfolioChrome>
+    </SmoothScrollProvider>
   )
 }

@@ -2464,7 +2464,7 @@ async function createEngine(
             window.innerWidth < 1024 ||
             window.matchMedia?.("(pointer: coarse)").matches
                 ? 1.5
-                : 4
+                : 2
         dpr = Math.max(1, Math.min(dpr, maxDpr))
         const maxPixels = 4096 * 4096
         if (w * h * dpr * dpr > maxPixels) dpr = Math.sqrt(maxPixels / (w * h))

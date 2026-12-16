@@ -119,13 +119,10 @@ export default function LanyardShowcase03() {
 
       <div className="l03-pin" ref={pinRef}>
       <div className="l03-stage">
-        <div className="l03-bar" aria-hidden="true" />
         <div className="l03-rail" ref={railRef}>
           {cards.length === 0 && <p className="l03-empty">No events match this filter.</p>}
-          {cards.map((c, i) => (
-            <div className="l03-item" key={c.id} style={{ ['--i' as string]: i % 5 }}>
-              <span className="l03-strap" aria-hidden="true"><span>JIDAN</span></span>
-              <span className="l03-clip" aria-hidden="true" />
+          {cards.map((c) => (
+            <div className="l03-item" key={c.id}>
               <button
                 type="button"
                 className={`l03-card${c.kind === 'ledger' ? ' l03-card--ledger' : ''}`}
@@ -133,7 +130,6 @@ export default function LanyardShowcase03() {
                 aria-haspopup="dialog"
                 aria-label={c.kind === 'event' ? `${c.ev.title}. ${c.ev.role}. Open details` : `${c.title}. Open details`}
               >
-                <span className="l03-hole" aria-hidden="true" />
                 <span className="l03-card-top">
                   <span className="l03-brand">Pass {c.no}</span>
                   <span className="l03-yr">{(c.kind === 'event' ? c.ev.year : c.meta).match(/\d{4}/)?.[0] ?? ''}</span>
@@ -171,7 +167,7 @@ export default function LanyardShowcase03() {
 
       </div>
 
-      {/* portal: transformed ancestors (smooth scroll, swaying cards) would trap a fixed overlay */}
+      {/* portal: transformed ancestors would trap a fixed overlay */}
       {open && createPortal(
         <DetailPanel card={open} onClose={() => setOpen(null)} onGallery={(id) => { setOpen(null); openLightbox(id) }} />,
         document.body,
