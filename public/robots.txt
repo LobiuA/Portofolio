@@ -3,6 +3,5 @@ Allow: /
 
 Disallow: /api/
 Disallow: /admin/
-Disallow: /_next/
 
 Sitemap: https://portofoliotmj.vercel.app/sitemap.xml

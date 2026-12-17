@@ -181,7 +181,9 @@ function DetailPanel({ card, onClose, onGallery }: { card: Card; onClose: () => 
   useEffect(() => closeRef.current?.focus(), [])
 
   const ev = card.kind === 'event' ? card.ev : null
-  const d: Detail = DETAILS[card.id] ?? {}
+  // draft details are unconfirmed text: they stay in the JSON and off the page until draft is false
+  const entry: Detail = DETAILS[card.id] ?? {}
+  const d: Detail = entry.draft ? {} : entry
   const vod = ev?.images.find((im) => im.href)?.href
   const employer = (ev as { employer?: string } | null)?.employer
   const facts: [string, string | undefined][] = ev
@@ -215,7 +217,6 @@ function DetailPanel({ card, onClose, onGallery }: { card: Card; onClose: () => 
         <div className="l03-panel-body">
           <div className="l03-panel-kicker">
             PASS · {card.no}
-            {d.draft && <span className="l03-draft" title="Placeholder text, to be confirmed">DRAFT</span>}
           </div>
           <h3 className="l03-panel-title">{ev ? ev.title : card.kind === 'ledger' ? card.title : ''}</h3>
           <div className="l03-panel-role">{ev ? ev.role : 'Crew'}</div>
@@ -232,13 +233,11 @@ function DetailPanel({ card, onClose, onGallery }: { card: Card; onClose: () => 
               <p className="l03-scope">{d.scope}</p>
             </>
           )}
-          {d.jobDesk && d.jobDesk.length > 0 ? (
+          {d.jobDesk && d.jobDesk.length > 0 && (
             <>
               <h4 className="l03-sub">Job desk</h4>
               <ul className="l03-desk">{d.jobDesk.map((t) => <li key={t}>{t}</li>)}</ul>
             </>
-          ) : (
-            <p className="l03-scope l03-muted">Role details coming soon.</p>
           )}
           {d.tools && d.tools.length > 0 && (
             <div className="l03-tools">{d.tools.map((t) => <span key={t}>{t}</span>)}</div>

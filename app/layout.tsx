@@ -30,6 +30,8 @@ export const viewport: Viewport = {
 }
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://portofoliotmj.vercel.app'),
+  alternates: { canonical: '/' },
   title: 'Tri Muhammad Jidan — Broadcast Engineer',
   description:
     'Broadcast & livestream operator with 7+ years on live esports production crews — switching, graphics, audio and encoding for Valorant, Mobile Legends, PUBG Mobile and Free Fire events.',
@@ -49,6 +51,7 @@ export const metadata: Metadata = {
     description:
       'Broadcast & livestream operator with 7+ years on live esports production crews.',
     type: 'website',
+    url: '/',
     locale: 'en_US',
   },
   twitter: {
