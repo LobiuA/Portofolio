@@ -2646,6 +2646,7 @@ async function createEngine(
         sim.dragging = true
         canvas.style.cursor = "grabbing"
         rootStyle.cursor = "grabbing"
+        window.dispatchEvent(new CustomEvent("lanyard", { detail: "grab" })) // heard by SoundToggle
         wake()
     }
     // Input is read at the window level so the badge stays draggable even when other
@@ -2708,6 +2709,7 @@ async function createEngine(
         if (e.pointerId !== pointerId) return
         sim.dragging = false
         sim.release(8.5 * STEP)
+        window.dispatchEvent(new CustomEvent("lanyard", { detail: "release" }))
         pointerId = -1
         rootStyle.cursor = ""
         bodyStyle.userSelect = prevUserSelect

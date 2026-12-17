@@ -8,6 +8,7 @@ import { siteData } from '@/lib/content'
 import { NAV_LINKS } from '@/lib/nav'
 import OverlayMenu from '@/components/OverlayMenu'
 import Logomark from '@/components/Logomark'
+import SoundToggle from '@/components/SoundToggle'
 
 export default function TopBar() {
   const [scrolled, setScrolled] = useState(false)
@@ -28,16 +29,19 @@ export default function TopBar() {
         <a className="topbar-brand" href="#top" aria-label="Jidan home">
           <Logomark />
         </a>
-        <button
-          className="topbar-menu"
-          aria-expanded={open}
-          aria-controls="overlay-menu"
-          aria-label="Open menu"
-          onClick={() => setOpen(true)}
-        >
-          <span>MENU</span>
-          <i className="topbar-menu-bars" aria-hidden="true" />
-        </button>
+        <div className="topbar-actions">
+          <SoundToggle />
+          <button
+            className="topbar-menu"
+            aria-expanded={open}
+            aria-controls="overlay-menu"
+            aria-label="Open menu"
+            onClick={() => setOpen(true)}
+          >
+            <span>MENU</span>
+            <i className="topbar-menu-bars" aria-hidden="true" />
+          </button>
+        </div>
       </header>
       <OverlayMenu open={open} onClose={() => setOpen(false)} links={NAV_LINKS} email={email} />
     </>
