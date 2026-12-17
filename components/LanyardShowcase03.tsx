@@ -32,7 +32,7 @@ type Card =
 
 export default function LanyardShowcase03() {
   const { events } = siteData.work
-  const ledgerRows = siteData.ledger.rows
+  const ledgerRows: { idx: string; title: string; meta: string; hidden?: boolean }[] = siteData.ledger.rows
   const { openLightbox } = usePortfolio()
   const railRef = useRef<HTMLDivElement>(null)
   const pinRef = useRef<HTMLDivElement>(null)
@@ -40,7 +40,7 @@ export default function LanyardShowcase03() {
 
   const cards = useMemo<Card[]>(() => {
     const ev: Card[] = events.map((e) => ({ kind: 'event', id: e.event, no: '', ev: e }))
-    const extra: Card[] = ledgerRows.map((r) => ({ kind: 'ledger', id: `ledger-${r.idx}`, no: '', title: r.title, meta: r.meta }))
+    const extra: Card[] = ledgerRows.filter((r) => !r.hidden).map((r) => ({ kind: 'ledger', id: `ledger-${r.idx}`, no: '', title: r.title, meta: r.meta }))
     return [...ev, ...extra].map((c, i) => ({ ...c, no: String(i + 1).padStart(2, '0') }))
   }, [events, ledgerRows])
 
